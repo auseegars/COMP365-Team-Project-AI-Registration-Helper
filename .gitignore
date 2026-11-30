@@ -9,3 +9,9 @@ data/private/
 # Information assistant generated files
 data/information_assistant/embeddings.npy
 data/information_assistant/pages.json
+
+# Local Aggies Enroll database and SQLite sidecars
+advisor_hub/runtime/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
