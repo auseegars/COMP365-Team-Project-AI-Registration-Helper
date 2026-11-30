@@ -8,8 +8,7 @@ from src.audit import degree_audit as audit
 DATA = Path(__file__).resolve().parents[1] / "data"
 
 
-@lru_cache(maxsize=1)
-def profiles():
+def _profiles():
     rows = audit.load_json(DATA / "profiles" / "schedule_demo_profiles.json")["profiles"]
     return {row["student_id"]: row for row in rows}
 
@@ -28,11 +27,16 @@ def curriculum(major):
     return audit.load_curriculum(DATA / "curricula" / f"{major}.json")
 
 
-def select_profile(st, page):
-    records = profiles()
-    st.caption("Fictional student profiles from the team's synthetic demonstration dataset.")
-    student = st.selectbox("Synthetic student profile", list(records), key=f"{page}_profile")
-    profile = records[student]
-    program = curriculum(profile["major"])
+def profile_ids():
+    """Synthetic identifiers for provisioning; associated records remain scoped."""
+    return tuple(_profiles())
+
+
+def _profile(student_id):
+    return _profiles()[student_id]
+
+
+def show_profile(st, profile, program):
+    st.caption("Fictional student profile from the team's demonstration dataset.")
+    st.write(f"Student identifier · {profile['student_id']}")
     st.write(f"Major · {program['program_name']} ({program['catalog_year']})")
-    return profile, program

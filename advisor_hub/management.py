@@ -1,4 +1,4 @@
-﻿"""Temporary Advisor Hub records; independent of Streamlit and external services."""
+"""Temporary Advisor Hub records; independent of Streamlit and external services."""
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -34,6 +34,7 @@ class AdvisingRequest:
     token: str
     status: str = "Open"
     demo: bool = False
+    response: str = ""
 
 
 @dataclass
@@ -46,6 +47,7 @@ class AppointmentRequest:
     token: str
     status: str = "Pending"
     demo: bool = False
+    response: str = ""
 
 
 @dataclass
