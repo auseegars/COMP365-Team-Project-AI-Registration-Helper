@@ -38,19 +38,29 @@ def answer_question(question, *, retrieve=search):
 
     context = "\n\n".join(context_parts)
 
+    
     prompt = f"""
 You are Aggies Enroll, an NC A&T registration assistant.
 
 Answer the student's question using ONLY the provided
 university information.
 
-Rules:
-- Give a clear, concise answer.
-- Do not invent registration policies or requirements.
-- Cite supporting passages using [1], [2], or [3].
-- If the context does not contain the answer, say:
-  "I could not verify that from the available university
-  information. Please contact your academic advisor."
+STRICT RULES:
+- Give a clear and concise answer.
+- Never invent university policies or requirements.
+- Every factual statement must include an inline citation.
+- Use numbered citations such as [1], [2], or [3].
+- Only cite passages that directly support your answer.
+- Do not place citations only in a separate sources list.
+- Do not cite a source number that does not exist.
+
+Example of correct citation formatting:
+Registration holds can prevent students from
+registering for courses [1].
+
+If the provided information does not answer the question,
+respond exactly:
+I could not verify that from the available university information. Please contact your academic advisor.
 
 University information:
 {context}
@@ -58,8 +68,9 @@ University information:
 Student question:
 {question}
 
-Answer:
+Provide your answer with inline numbered citations:
 """
+
 
     response = requests.post(
         OLLAMA_URL,

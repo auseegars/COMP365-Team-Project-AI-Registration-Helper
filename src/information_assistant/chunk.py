@@ -8,8 +8,8 @@ DATA = ROOT / "data" / "information_assistant"
 RAW = DATA / "raw"
 
 SOURCES = {
-    "registration.txt":
-        "https://www.ncat.edu/registrar/registration.php",
+    "registration.txt": "https://www.ncat.edu/registrar/registration.php",
+    "student_qa.txt": "https://www.ncat.edu/registrar/student-info/q-a.php",
 }
 
 
