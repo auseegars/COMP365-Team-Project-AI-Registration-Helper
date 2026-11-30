@@ -6,27 +6,32 @@ from unittest.mock import patch
 import pytest
 
 from advisor_hub import information
-from advisor_hub.academic import audit, catalog, curriculum, profiles
+from advisor_hub.academic import _profile, audit, catalog, curriculum
 from advisor_hub.retrieval_comparison import evaluate_method, term_matches
+from advisor_hub.tests.support import click, go, login, provision_test_accounts
 
 APP = Path(__file__).resolve().parents[1] / "advisor_hub" / "app.py"
 
 
 @pytest.fixture
-def app():
+def account_app(tmp_path, monkeypatch):
     from streamlit.testing.v1 import AppTest
 
-    return AppTest.from_file(str(APP), default_timeout=45).run()
+    path = tmp_path / "integrations.sqlite3"
+    _, passwords = provision_test_accounts(path)
+    monkeypatch.setenv("AGGIES_DB_PATH", str(path))
+
+    def new_session(username="student_demo"):
+        session = AppTest.from_file(str(APP), default_timeout=45).run()
+        login(session, username, passwords[username])
+        return session
+
+    return new_session
 
 
-def go(app, page):
-    app.sidebar.radio[0].set_value(page).run()
-    assert not app.exception
-
-
-def click(app, label):
-    next(button for button in app.button if button.label == label).click().run()
-    assert not app.exception
+@pytest.fixture
+def app(account_app):
+    return account_app()
 
 
 def test_question_validation_and_retrieval_history(app):
@@ -39,7 +44,7 @@ def test_question_validation_and_retrieval_history(app):
     assert "Retrieval only" in app.info[0].value
     assert app.get("link_button")[0].proto.url.startswith("https://")
     assert "Registration" in app.get("link_button")[0].proto.label
-    go(app, "Overview")
+    go(app, "Student Dashboard")
     go(app, "Information Assistant")
     assert app.expander[0].label == "How do I add or drop a class?"
 
@@ -74,8 +79,9 @@ def test_ollama_connection_failure_preserves_sources():
     assert "could not complete generation" in result["reason"]
 
 
-def test_audit_transfer_profile(app):
-    go(app, "Degree Audit")
+def test_audit_transfer_profile(account_app):
+    app = account_app("advisor_demo")
+    go(app, "Student Lookup")
     app.selectbox[0].set_value("SYN-CS-03").run()
     assert {row.label: row.value for row in app.metric} == {"Credits applied": "26", "Credits remaining": "94"}
     assert any("Mapped course equivalents" in row.value for row in app.markdown)
@@ -91,8 +97,11 @@ def test_schedule_runs_and_independently_checks(app):
     assert any("CP-SAT minus greedy" in row.value for row in app.markdown)
 
 
-def test_missing_ortools_preserves_greedy_and_navigation(app):
-    go(app, "Schedule Builder")
+def test_missing_ortools_preserves_greedy_and_navigation(account_app):
+    app = account_app("advisor_demo")
+    go(app, "Academic Planning")
+    app.selectbox[1].set_value("Schedule Builder").run()
+    app.selectbox[0].set_value("SYN-CS-01").run()
     with patch("src.schedule.schedule_builder.build_schedule", side_effect=ImportError):
         click(app, "Generate schedules")
     assert len(app.metric) == 1
@@ -101,9 +110,10 @@ def test_missing_ortools_preserves_greedy_and_navigation(app):
     assert not app.error
 
 
-def test_electives_are_from_audit_options(app):
+def test_electives_are_from_audit_options(account_app):
+    app = account_app("student_demo_2")
     go(app, "Elective Recommendations")
-    app.selectbox[0].set_value("SYN-CS-02").run()
+    assert not app.selectbox
     app.multiselect[0].set_value(["cybersecurity"]).run()
     # Existing dependency-free elective ranking for deterministic widget coverage.
     with patch("src.electives.recommend._Similarity._try_model", return_value=None):
@@ -112,7 +122,7 @@ def test_electives_are_from_audit_options(app):
     assert any("synthetic survey" in row.value for row in app.warning)
     _, rows, _ = app.session_state["elective_result"]
     courses, lists, transfer = catalog()
-    degree = audit.audit(profiles()["SYN-CS-02"], curriculum("CS"), courses, transfer, lists)
+    degree = audit.audit(_profile("SYN-CS-02"), curriculum("CS"), courses, transfer, lists)
     assert rows and all(row["slots"] for row in rows)
     assert all(row["code"] in degree.elective_options[slot] for row in rows for slot in row["slots"])
 
