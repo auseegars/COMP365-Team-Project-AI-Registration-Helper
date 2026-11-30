@@ -85,21 +85,23 @@ def advisor_student_page(st, store, token, *, planning=False):
 
 
 def login_page(st, store):
-    st.title("Aggies Enroll")
-    st.subheader("Sign in")
-    st.caption("COMP 365 demonstration · Fictional accounts and records only · Student project")
-    if st.session_state.pop("login_failed", False):
-        st.error("Sign-in failed. Check your credentials or try again later.")
-    if st.session_state.pop("session_ended", False):
-        st.info("Your session ended. Sign in again to continue.")
-    with st.form(st.session_state.setdefault("login_form", f"login_{uuid4().hex}"), clear_on_submit=True):
-        username = st.text_input("Username", max_chars=64)
-        password = st.text_input("Password", type="password", max_chars=128)
-        submit = st.form_submit_button("Sign in", type="primary")
-    if submit:
-        if not sign_in(store, st.session_state, username, password):
-            st.session_state["login_failed"] = True
-        st.rerun()
+    with st.container(horizontal=True, horizontal_alignment="center"):
+        with st.container(width=540):
+            st.title("Aggies Enroll")
+            st.subheader("Sign in")
+            st.caption("COMP 365 demonstration · Fictional accounts and records only · Student project")
+            if st.session_state.pop("login_failed", False):
+                st.error("Sign-in failed. Check your credentials or try again later.")
+            if st.session_state.pop("session_ended", False):
+                st.info("Your session ended. Sign in again to continue.")
+            with st.form(st.session_state.setdefault("login_form", f"login_{uuid4().hex}"), clear_on_submit=True):
+                username = st.text_input("Username", max_chars=64)
+                password = st.text_input("Password", type="password", max_chars=128)
+                submit = st.form_submit_button("Sign in", type="primary")
+            if submit:
+                if not sign_in(store, st.session_state, username, password):
+                    st.session_state["login_failed"] = True
+                st.rerun()
 
 
 def portal(st, store, viewer, token):
@@ -157,8 +159,7 @@ def main():
 
     st.set_page_config(page_title="Aggies Enroll", page_icon="🎓", layout="wide")
     st.markdown(
-        "<style>h1,h2,h3{color:#004684}h1{border-bottom:4px solid #d4a500;padding-bottom:.5rem}"
-        "@media(prefers-color-scheme:dark){h1,h2,h3{color:#8fc8ff}}</style>",
+        "<style>h1{border-bottom:4px solid #d4a500;padding-bottom:.5rem}</style>",
         unsafe_allow_html=True,
     )
     store = Store()
