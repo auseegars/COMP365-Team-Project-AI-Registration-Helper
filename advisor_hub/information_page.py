@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from advisor_hub.information import ask
 
 
-def information_page(st, hub):
+def information_page(st):
     st.header("Information Assistant")
     st.caption("Ask about registration using the university pages indexed for this prototype. Use fictional details only.")
     history = st.session_state.setdefault("information_history", [])

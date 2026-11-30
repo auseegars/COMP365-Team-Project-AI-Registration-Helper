@@ -1,15 +1,15 @@
 """Show the team's elective rankings and degree-audit eligibility."""
 
-from advisor_hub.academic import catalog, select_profile
+from advisor_hub.academic import catalog, show_profile
 
 
-def elective_page(st, hub):
+def elective_page(st, profile, program):
     from src.electives.recommend import recommend
     from src.electives.survey import TAG_LABELS, load_responses
 
     st.header("Elective Recommendations")
     st.warning("Peer ratings come from a synthetic survey. Confirm elective applicability and prerequisites with an advisor.")
-    profile, _ = select_profile(st, "elective")
+    show_profile(st, profile, program)
     selections = st.multiselect("Academic interests", list(TAG_LABELS),
                                 format_func=TAG_LABELS.__getitem__)
     signature = profile["student_id"], tuple(selections)

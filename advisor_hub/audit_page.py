@@ -1,11 +1,11 @@
 """Present the existing degree audit and its data gaps."""
 
-from advisor_hub.academic import audit, catalog, select_profile
+from advisor_hub.academic import audit, catalog, show_profile
 
 
-def degree_audit_page(st, hub):
+def degree_audit_page(st, profile, program):
     st.header("Degree Audit")
-    profile, program = select_profile(st, "audit")
+    show_profile(st, profile, program)
     courses, lists, transfer = catalog()
     result = audit.audit(profile, program, courses, transfer, lists)
     applied, remaining = st.columns(2)
