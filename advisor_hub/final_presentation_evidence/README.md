@@ -26,7 +26,6 @@ context. Screenshots show the running app with synthetic data.
 | Student return | After both accounts logged out, the first student signed in again and saw In Progress and the public response. The internal note was absent. | [Updated student request](screenshots/05-student-status-update.png) |
 | Isolation | student_demo_2 had an empty request list. The direct Advisor Queue link was denied even when the URL supplied role and student parameters. | [Second student's portal](screenshots/06-second-student-isolation.png) |
 | Appointments | The student submitted a future preferred time. The advisor recorded Confirmed with a visible response. The appointment remained in the student's portal after signing in again. | [Appointment confirmation](screenshots/07-appointment-confirmation.png) |
-
 | Streamlit restart | After restarting the server with the same SQLite file, a new browser context signed in and saw the In Progress request and appointment record. | — |
 
 ## Implementation summary

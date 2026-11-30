@@ -96,7 +96,13 @@ with llama3.2:3b. When generation is unavailable, the app displays retrieved
 sources. Electives retain their bag-of-words fallback.
 
 ~~~powershell
+& $python -m pip install -r requirements-information-assistant.txt
 & $python -m src.information_assistant.embeddings
+~~~
+
+Run the full regression suite or the focused role-access tests.
+
+~~~powershell
 & $python -m pytest -q
 & $python -m pytest -q advisor_hub/tests/test_role_access.py advisor_hub/tests/test_app.py tests/test_advisor_hub_integration.py
 ~~~
