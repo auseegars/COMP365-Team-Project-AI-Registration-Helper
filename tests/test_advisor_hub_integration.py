@@ -38,7 +38,7 @@ def test_question_validation_and_retrieval_history(app):
         click(app, "Ask Information Assistant")
     assert "Retrieval only" in app.info[0].value
     assert app.get("link_button")[0].proto.url.startswith("https://")
-    assert "Registration" in app.get("link_button")[0].proto.label
+    assert any(link.proto.url == "https://www.ncat.edu/registrar/registration.php" for link in app.get("link_button"))
     go(app, "Overview")
     go(app, "Information Assistant")
     assert app.expander[0].label == "How do I add or drop a class?"

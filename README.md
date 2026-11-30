@@ -147,3 +147,48 @@ Field definitions are in [`repo docs/DATA_DICTIONARY.md`](repo%20docs/DATA_DICTI
 
 Some code, data tooling, and documentation were assisted
 with Claude (Anthropothic). Each was reviewed and tested by the team member who owns that component.
+
+
+## Final Evaluation Update — November 30, 2026
+
+**Evaluation Lead: Jarren Woodward**
+
+### Final Integrated Testing
+
+- 130 automated tests passed
+- 92 subtests passed
+- Zero failed tests
+- Execution time: 10.67 seconds
+
+### Evaluation Contributions
+
+- Developed reusable evaluation metrics.
+- Compared component performance against baselines.
+- Integrated the updated Information Assistant.
+- Investigated and corrected an outdated source-order test assertion.
+- Verified retrieved source content.
+- Documented evaluation results and limitations.
+
+### Information Assistant Update
+
+- Knowledge base expanded from 11 to 20 passages.
+- University sources increased from 1 to 2.
+- Live RAG generation verified by the component owner.
+- Seven supported question scenarios produced generated answers.
+- Two unsupported-request scenarios returned successful refusals.
+
+### Evaluation Evidence
+
+- [Final Evaluation Report](results/final_evaluation_report.md)
+- [Final Test Results](results/final_test_results.txt)
+
+### Reproduce Testing
+
+    python3 evaluate.py selftest
+    python3 -B -m pytest -q
+
+### Limitations
+
+Automated test success does not establish real-world AI accuracy.
+Independent held-out testing, answer correctness, and citation
+accuracy validation remain outstanding.
