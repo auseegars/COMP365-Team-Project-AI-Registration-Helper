@@ -25,6 +25,9 @@ def information_page(st):
             del history[10:]
     for index, (question, result) in enumerate(history):
         with st.expander(question, expanded=index == 0):
+            if result["answer"] and not result["excerpts"]:
+                st.info(result["answer"])
+                continue
             if result["answer"]:
                 st.subheader("Generated answer")
                 st.text(result["answer"])

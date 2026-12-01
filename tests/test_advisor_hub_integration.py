@@ -43,7 +43,9 @@ def test_question_validation_and_retrieval_history(app):
         click(app, "Ask Information Assistant")
     assert "Retrieval only" in app.info[0].value
     assert app.get("link_button")[0].proto.url.startswith("https://")
-    assert "Registration" in app.get("link_button")[0].proto.label
+    # The expanded corpus can rank the Student Q&A before Registration.
+    assert any(link.proto.url == "https://www.ncat.edu/registrar/registration.php"
+               for link in app.get("link_button"))
     go(app, "Student Dashboard")
     go(app, "Information Assistant")
     assert app.expander[0].label == "How do I add or drop a class?"
@@ -67,6 +69,43 @@ def test_local_generation_availability(app, model_present):
     else:
         assert "without llama3.2:3b" in app.info[0].value
         generate.assert_not_called()
+
+
+@pytest.mark.parametrize("response", [
+    "I could not verify that from the available university information. Please contact your academic advisor.",
+    "See the university policy [99].",
+    "See the university policy.",
+])
+def test_updated_rag_rejects_unsupported_answers(app, response):
+    excerpts = information.keyword_search("closed course enrollment")
+    with (patch.object(information, "semantic_search", return_value=excerpts),
+          patch.object(information.requests, "get") as tags,
+          patch.object(information.requests, "post") as generate):
+        tags.return_value.json.return_value = {"models": [{"name": information.MODEL}]}
+        generate.return_value.json.return_value = {"response": response}
+        go(app, "Information Assistant")
+        app.text_input[0].set_value("What happens when a course section is closed?")
+        click(app, "Ask Information Assistant")
+
+    assert "Every factual statement must include an inline citation" in generate.call_args.kwargs["json"]["prompt"]
+    assert not any(heading.value == "Generated answer" for heading in app.subheader)
+    if response.startswith("I could not verify"):
+        assert app.info[0].value == response
+        assert not app.get("link_button")
+        assert not app.session_state["information_history"][0][1]["sources"]
+    else:
+        assert "valid source references" in app.info[0].value
+        assert app.get("link_button")
+
+
+def test_missing_bm25_preserves_keyword_sources():
+    with (patch.object(information, "semantic_search", side_effect=ImportError),
+          patch.dict("sys.modules", {"src.information_assistant.bm25_baseline": None})):
+        result = information.ask("How do I add or drop a class?")
+    assert result["method"] == "Keyword overlap"
+    assert result["answer"] is None
+    assert any(row["source_url"] == "https://www.ncat.edu/registrar/registration.php"
+               for row in result["excerpts"])
 
 
 def test_ollama_connection_failure_preserves_sources():
