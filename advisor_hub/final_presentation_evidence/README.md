@@ -1,5 +1,38 @@
 # COMP 365 final presentation evidence
 
+## December 1 readiness
+
+- [Exact startup and complete live walkthrough](live_demo_dec01.md)
+- [Updated verification and dependency fallbacks](test_results.md)
+- [Synthetic triage expected vs. actual and metrics](triage_evaluation.md)
+- [Evaluation handoff for Jarren](jarren_handoff.md)
+- [Individual slide text and speaker note](individual_slide.md)
+
+The merge brought in the expanded Registrar Q&A and updated citation handling.
+The rebuilt local index and the transcript question were verified in Chrome.
+The complete live walkthrough uses synthetic profiles and an isolated SQLite
+database. At 390 × 844, Tab and Enter reached sign-in and the Degree Audit
+shortcut, and the tested page fit the viewport horizontally. On desktop
+Chrome, the schedule returned 15 greedy and 17 CP-SAT credits, Cybersecurity
+put COMP 320 first, and the transcript question displayed a Registrar Q&A link.
+Separate browser sessions verified the advisor update, private note exclusion,
+appointment confirmation, direct-route denial, and second-student isolation.
+The request and appointment remained visible after restarting Streamlit.
+
+| December 1 capture | What to show |
+| --- | --- |
+| [Narrow Degree Audit](screenshots/dec-01/01-narrow-keyboard-degree-audit.png) | Student profile after keyboard navigation |
+| [Schedule Builder](screenshots/dec-01/02-schedule-builder.png) | Synthetic term and validated greedy and CP-SAT schedules |
+| [Elective Recommendations](screenshots/dec-01/03-elective-recommendations.png) | Cybersecurity selection and top recommendation |
+| [Information Assistant](screenshots/dec-01/04-information-assistant.png) | Live semantic match and Registrar link with retrieval-only fallback |
+| [Student request](screenshots/dec-01/05-student-request-open.png) | Registration Holds, High urgency, Open |
+| [Advisor Queue](screenshots/dec-01/06-advisor-queue.png) | Assigned student and the same request |
+| [Updated student request](screenshots/dec-01/07-student-status-update.png) | Persisted status and public response |
+| [Appointment confirmation](screenshots/dec-01/08-appointment-confirmation.png) | Advisor's recorded appointment decision |
+| [Second student](screenshots/dec-01/09-second-student-isolation.png) | Empty request list after the advisor URL was denied |
+
+## November 30 role-based access evidence
+
 Aggies Enroll replaced its shared, unauthenticated interface with separate
 Student and Advisor portals. Signed-in accounts determine role and academic
 profile. Advising requests and appointments persist across independent
