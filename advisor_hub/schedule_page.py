@@ -1,6 +1,6 @@
 """Schedule Builder controls and independent validation results."""
 
-from advisor_hub.academic import DATA, audit, catalog, select_profile
+from advisor_hub.academic import DATA, audit, catalog, show_profile
 
 
 def schedule_results(profile, program, section_file):
@@ -44,12 +44,12 @@ def show_schedule(st, name, result, check):
         st.warning(warning)
 
 
-def schedule_page(st, hub):
+def schedule_page(st, profile, program):
     from src.schedule.schedule_builder import normalize_profile
 
     st.header("Schedule Builder")
     st.warning("Synthetic section data for planning practice. Seat counts and meeting times are fictional.")
-    profile, program = select_profile(st, "schedule")
+    show_profile(st, profile, program)
     profile = normalize_profile(profile)
     files = {}
     for path in sorted((DATA / "sections").glob("*.json")):

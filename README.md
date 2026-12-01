@@ -43,7 +43,7 @@ Notes:
 - Retrieval coverage counts expected terms in the retrieved passages. It is not answer accuracy, and there are no human relevance labels yet.
 - Advisor triage is a keyword-rule baseline. No trained classifier has been evaluated.
 
-Tests: 130 passing (`python -m pytest -q`). The data validator prints OK.
+Run `python -m pytest -q` for the full suite. See the [final presentation evidence](advisor_hub/final_presentation_evidence/README.md) for recorded results.
 
 ## Quick start (Windows PowerShell, Python 3.12 or 3.13)
 
@@ -54,11 +54,14 @@ python -m venv .venv
 Set-ExecutionPolicy -Scope Process Bypass     # only if Activate.ps1 is blocked
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt -r advisor_hub/requirements.txt rank-bm25
-python -m streamlit run advisor_hub/app.py
+python -m advisor_hub.init_demo
+python -m streamlit run advisor_hub/app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
 ```
 
-The app opens at http://localhost:8501. Sidebar pages: Overview, Student Requests, Advisor Queue, Appointments,
-Degree Audit, Schedule Builder, Elective Recommendations, and Information Assistant.
+At setup, choose three distinct fictional passwords. Open the local URL printed by Streamlit and sign in as
+`student_demo`, `student_demo_2`, or `advisor_demo`. Each student can access their own academic record and
+advising activity. The advisor can access assigned synthetic profiles, their advising requests, and appointment management.
+See the [role-based access guide](advisor_hub/docs/ROLE_BASED_ACCESS.md) for setup and permissions.
 
 Optional extras:
 - **Semantic retrieval and embeddings:** `python -m pip install -r requirements-information-assistant.txt -r requirements-electives.txt`, then build the index with `python src/information_assistant/embeddings.py`. The first run downloads MiniLM.
@@ -116,7 +119,7 @@ Field definitions are in [`repo docs/DATA_DICTIONARY.md`](repo%20docs/DATA_DICTI
 
 - **Privacy (FERPA):** no real student records are used. Every profile, survey response, and advising request is synthetic. `data/private/` is gitignored.
 - **Grounded answers:** the Information Assistant answers only from retrieved official pages and shows its sources. When it finds no support, it tells the student to contact their academic advisor.
-- **Human in the loop:** the hub supports advisors and does not replace them. Triage never replies to students, and requests that match more than one category are flagged for human review. Appointment requests are not confirmed until an advisor reviews them.
+- **Human in the loop:** the hub supports advisors and does not replace them. Triage never replies to students, and requests that match more than one category are flagged for human review. Advisors can record confirmations for future appointments within the prototype.
 - **Explainable decisions:** the degree audit is rule-based, so every result can be traced to a catalog requirement. Each prerequisite stores the catalog wording, year, and source.
 - **Bias:** peer ratings can favor popular courses, so the recommender blends them with interest match. A real survey may under-represent some majors and transfer students, so results should be reported by group.
 - **Data freshness:** catalog rules and transfer equivalencies change every year. Students must confirm results with the registrar or their advisor.

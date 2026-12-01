@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from advisor_hub.information import ask
 
 
-def information_page(st, hub):
+def information_page(st):
     st.header("Information Assistant")
     st.caption("Ask about registration using the university pages indexed for this prototype. Use fictional details only.")
     history = st.session_state.setdefault("information_history", [])
@@ -25,6 +25,9 @@ def information_page(st, hub):
             del history[10:]
     for index, (question, result) in enumerate(history):
         with st.expander(question, expanded=index == 0):
+            if result["answer"] and not result["excerpts"]:
+                st.info(result["answer"])
+                continue
             if result["answer"]:
                 st.subheader("Generated answer")
                 st.text(result["answer"])

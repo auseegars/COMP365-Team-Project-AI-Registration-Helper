@@ -80,7 +80,6 @@ def ask(question):
                 # Use the same retrieved passages for the answer and displayed evidence.
                 result = answer_question(question, retrieve=partial(_retrieved, excerpts))
 
-                
                 fallback = (
                     "I could not verify that from the available "
                     "university information. Please contact "
@@ -93,11 +92,11 @@ def ask(question):
                     return {
                         **result,
                         "answer": fallback,
+                        "sources": [],
                         "excerpts": [],
                         "method": method,
                         "reason": "",
                     }
-
 
                 cited = set(re.findall(r"\[(\d+)\]", result["answer"]))
                 allowed = {str(source["id"]) for source in result["sources"]}
