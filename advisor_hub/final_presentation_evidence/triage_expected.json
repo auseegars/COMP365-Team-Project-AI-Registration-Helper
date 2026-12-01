@@ -1,0 +1,128 @@
+[
+  {
+    "id": "FP-01",
+    "scenario": "Unfamiliar wording",
+    "text": "The portal puts a lock on my enrollment every time I try to add a class.",
+    "expected_category": "Registration Holds",
+    "expected_urgency": "Medium"
+  },
+  {
+    "id": "FP-02",
+    "scenario": "Unfamiliar wording",
+    "text": "Which classes should fill the gaps in my timetable next fall?",
+    "expected_category": "Course Selection",
+    "expected_urgency": "Low"
+  },
+  {
+    "id": "FP-03",
+    "scenario": "Unfamiliar wording",
+    "text": "I want to map out all eight semesters before choosing a summer load.",
+    "expected_category": "Degree Planning",
+    "expected_urgency": "Low"
+  },
+  {
+    "id": "FP-04",
+    "scenario": "Unfamiliar wording",
+    "text": "Can we sit down one on one this week to go over my options?",
+    "expected_category": "Appointments",
+    "expected_urgency": "Medium"
+  },
+  {
+    "id": "FP-05",
+    "scenario": "Unfamiliar wording",
+    "text": "Where do I pick up the paperwork after I finish my final semester?",
+    "expected_category": "Graduation",
+    "expected_urgency": "Low"
+  },
+  {
+    "id": "FP-06",
+    "scenario": "Ambiguous request",
+    "text": "The portal says something is missing. What should I do?",
+    "expected_category": "Other/Needs Review",
+    "expected_urgency": "Low"
+  },
+  {
+    "id": "FP-07",
+    "scenario": "Ambiguous request",
+    "text": "A form closes tomorrow, but I cannot tell which office should receive it.",
+    "expected_category": "Other/Needs Review",
+    "expected_urgency": "High"
+  },
+  {
+    "id": "FP-08",
+    "scenario": "Multiple categories",
+    "text": "I need an appointment to review my degree audit.",
+    "expected_category": "Other/Needs Review",
+    "expected_urgency": "Low"
+  },
+  {
+    "id": "FP-09",
+    "scenario": "Multiple categories",
+    "text": "My graduation application is due tonight and I have a registration hold.",
+    "expected_category": "Other/Needs Review",
+    "expected_urgency": "High"
+  },
+  {
+    "id": "FP-10",
+    "scenario": "Negated urgency",
+    "text": "This is not urgent. Can you confirm my degree requirements?",
+    "expected_category": "Degree Planning",
+    "expected_urgency": "Low"
+  },
+  {
+    "id": "FP-11",
+    "scenario": "Negation with deadline",
+    "text": "This is not urgent, but my graduation application closes tomorrow.",
+    "expected_category": "Graduation",
+    "expected_urgency": "High"
+  },
+  {
+    "id": "FP-12",
+    "scenario": "Negated urgency",
+    "text": "There is no rush on my appointment. I can meet whenever you are free.",
+    "expected_category": "Appointments",
+    "expected_urgency": "Low"
+  },
+  {
+    "id": "FP-13",
+    "scenario": "False urgency",
+    "text": "I read the catalog today. Which courses are electives?",
+    "expected_category": "Course Selection",
+    "expected_urgency": "Low"
+  },
+  {
+    "id": "FP-14",
+    "scenario": "False urgency",
+    "text": "The email uses the word urgent for a hold that was cleared last month. Do I need to keep the receipt?",
+    "expected_category": "Registration Holds",
+    "expected_urgency": "Low"
+  },
+  {
+    "id": "FP-15",
+    "scenario": "Actual immediate deadline",
+    "text": "My graduation form locks at 4 p.m. and it is already 3:55 p.m.",
+    "expected_category": "Graduation",
+    "expected_urgency": "High"
+  },
+  {
+    "id": "FP-16",
+    "scenario": "Actual immediate deadline",
+    "text": "I have a registration hold. The registration window ends in 30 minutes.",
+    "expected_category": "Registration Holds",
+    "expected_urgency": "High"
+  },
+  {
+    "id": "FP-17",
+    "scenario": "Actual immediate deadline",
+    "text": "My elective approval is due within 24 hours.",
+    "expected_category": "Course Selection",
+    "expected_urgency": "High"
+  },
+  {
+    "id": "FP-18",
+    "scenario": "Mid-range timing",
+    "text": "Could we schedule an advising meeting next week?",
+    "expected_category": "Appointments",
+    "expected_urgency": "Medium"
+  }
+]
